@@ -1,5 +1,5 @@
-import { AddToInvestigationButton } from "@/components/add-to-investigation";
 "use client";
+import { AddToInvestigationButton } from "@/components/add-to-investigation";
 import { useMemo, useState } from "react";
 import { ForensicReportActions } from "@/components/forensic-report-actions";
 

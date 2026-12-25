@@ -1,5 +1,5 @@
-import { AddToInvestigationButton } from "@/components/add-to-investigation";
 "use client";
+import { AddToInvestigationButton } from "@/components/add-to-investigation";
 import {useState} from "react";
 import {ForensicReportActions} from "@/components/forensic-report-actions";
 async function digest(file:File){const data=await crypto.subtle.digest("SHA-256",await file.arrayBuffer());return Array.from(new Uint8Array(data)).map(v=>v.toString(16).padStart(2,"0")).join("");}

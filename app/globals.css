@@ -5,3 +5,32 @@
 
 /* C2PA provenance evidence disclosure */
 .c2pa-details{margin-top:12px;border:1px solid var(--line);border-radius:8px;background:#f7faf9;padding:12px}.c2pa-details summary{cursor:pointer;font-size:12px;font-weight:700;color:#315365}.c2pa-details pre{max-height:360px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:10px;line-height:1.6;color:#465b69;margin:12px 0 0}.report-note b{color:#314b5c}.report-note p{margin:5px 0 0}
+
+/* Shareable SafeSignal report export */
+.report-actions{margin:24px 0 8px;padding:18px;border:1px solid #dce9e6;border-radius:10px;background:#f6fbf9}
+.report-actions>strong{font:700 14px Manrope;color:#173748}.report-actions>p{font-size:11px;color:#68798a;margin:4px 0 12px}.report-action-buttons{display:flex;flex-wrap:wrap;gap:10px}.report-action-buttons .button-ghost{color:#173748;border:1px solid #b9cbc9;background:#fff}
+.pdf-report{display:none}
+@media print{
+ @page{size:A4;margin:16mm}
+ body{background:#fff!important;color:#172b3a!important;font-size:10pt}
+ body *{visibility:hidden!important}
+ .pdf-report,.pdf-report *{visibility:visible!important}
+ .pdf-report{display:block!important;position:absolute;inset:0;width:100%;max-width:none;background:#fff;color:#172b3a;font:10pt/1.55 Arial,sans-serif}
+ .pdf-report-header{display:flex;align-items:center;gap:14px;border-bottom:3px solid #0e7569;padding-bottom:15px;margin-bottom:20px}
+ .pdf-brand-mark{width:42px;height:42px;border-radius:12px;background:#0b2738;color:#65e0c2;display:grid;place-items:center;font:bold 27px Arial}
+ .pdf-kicker{font-size:8pt;letter-spacing:2px;color:#0b8a76;font-weight:bold}
+ .pdf-report-header h1{font-size:22pt;line-height:1.15;margin:4px 0;color:#102c3e}
+ .pdf-report-header p{font-size:8pt;color:#617382;margin:0}
+ .pdf-classification{margin-left:auto;text-align:right;font-size:7pt;letter-spacing:1px;color:#71818d;font-weight:bold}
+ .pdf-report section{margin:18px 0;break-inside:avoid}
+ .pdf-report section h2{font-size:13pt;color:#12384a;border-bottom:1px solid #dce7e8;padding-bottom:6px;margin:0 0 9px}
+ .pdf-verdict{padding:15px;background:#f0f8f6;border:1px solid #cde5df;border-radius:8px}
+ .pdf-verdict>span{font-size:7pt;letter-spacing:1.5px;font-weight:bold;color:#168575}
+ .pdf-verdict h2{font-size:17pt!important;border:0!important;margin:4px 0!important;color:#16394a!important}
+ .pdf-report p,.pdf-report li{font-size:9pt;color:#425768}
+ .pdf-findings{padding-left:18px}.pdf-findings li{margin:8px 0}.pdf-findings b{color:#183b4c}
+ .pdf-evidence{width:100%;border-collapse:collapse;font-size:8.5pt}.pdf-evidence th,.pdf-evidence td{border:1px solid #dce5e8;padding:7px;text-align:left;vertical-align:top;overflow-wrap:anywhere}.pdf-evidence th{width:32%;background:#f3f7f7;color:#365365}
+ .pdf-report-footer{margin-top:30px;padding-top:12px;border-top:2px solid #0e7569;display:flex;justify-content:space-between;gap:20px;break-inside:avoid}
+ .pdf-report-footer b{font-size:12pt;color:#102c3e}.pdf-report-footer span,.pdf-report-footer a{font-size:8pt;color:#168575}.pdf-report-footer small{max-width:45%;font-size:7pt;color:#75838d}
+ .forensic-shell,.checker-box{box-shadow:none!important}
+}

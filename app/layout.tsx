@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://safesignal.vercel.app";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://safe-signal-verma-production.vercel.app";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: "SafeSignal | Scam Checker & Digital Safety Tools", template: "%s | SafeSignal" },

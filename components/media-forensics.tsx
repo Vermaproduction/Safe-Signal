@@ -35,10 +35,24 @@ async function inspectC2pa(file: File): Promise<Provenance> {
       return { status: "unavailable", summary: "The SDK did not return a readable C2PA reader for this file. No authenticity conclusion can be drawn." };
     }
     const store = await reader.manifestStore();
+    const manifestStore = store as unknown as {
+      validation_state?: string | null;
+      active_manifest?: string | null;
+      manifests?: Record<string, unknown>;
+    };
+    const state = manifestStore.validation_state ?? "Not reported";
+    const manifestCount = manifestStore.manifests ? Object.keys(manifestStore.manifests).length : 0;
+    const meaning = state === "Trusted"
+      ? "The manifest passed validation and its active signature is trusted by the SDK trust configuration."
+      : state === "Valid"
+        ? "No validation errors were found, but the active signature is not trusted."
+        : state === "Invalid"
+          ? "Validation errors were found in the manifest store. Do not rely on its provenance claims."
+          : "The SDK did not report a recognized validation state; inspect the detailed results.";
     const safeStore = JSON.stringify(store, (_key, value) => typeof value === "bigint" ? value.toString() : value, 2);
     return {
       status: "found",
-      summary: "C2PA manifest data was returned by the official SDK. Review the validation details below; a manifest alone does not prove that the depicted event is true.",
+      summary: `C2PA validation state: ${state}. ${meaning} ${manifestCount} manifest(s) reported. This does not prove that the scene or event shown is true.`,
       details: safeStore.slice(0, 14000)
     };
   } catch {

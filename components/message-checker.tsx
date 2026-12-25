@@ -1,5 +1,6 @@
 "use client";
 import { useMemo, useState } from "react";
+import { ForensicReportActions } from "@/components/forensic-report-actions";
 
 type Flag={label:string;detail:string;level:"high"|"medium"|"low"};
 const rules:Array<{label:string;detail:string;level:Flag["level"];pattern:RegExp}>= [
@@ -13,8 +14,7 @@ const rules:Array<{label:string;detail:string;level:Flag["level"];pattern:RegExp
  {label:"Move conversation off-platform",detail:"Requests to continue on an unfamiliar number or private channel can reduce platform protections.",level:"low",pattern:/\b(whatsapp me|message me on whatsapp|telegram me|contact this number|call this number)\b/i}
 ];
 export function MessageChecker(){
- const [message,setMessage]=useState("");
- const [checked,setChecked]=useState(false);
+ const [message,setMessage]=useState(""); const [checked,setChecked]=useState(false);
  const flags=useMemo(()=>rules.filter(r=>r.pattern.test(message)).map(({label,detail,level})=>({label,detail,level})),[message]);
  const high=flags.filter(f=>f.level==="high").length;
  const verdict=high>=1?"High-risk warning signs found":flags.length>=2?"Several warning signs found":flags.length===1?"A warning sign needs review":"No listed pattern detected";
@@ -27,7 +27,8 @@ export function MessageChecker(){
   {checked&&<div className="results" aria-live="polite"><div className="result-heading"><span className="eyebrow">LOCAL MESSAGE TRIAGE</span><span className="result-status">CHECK COMPLETE</span></div><h3>{verdict}</h3><p className="result-disclaimer">This is a rule-based warning, not proof of fraud or sender identity. Scammers can avoid these words; legitimate messages can contain them.</p>
    {flags.length?flags.map((f,i)=><div className="finding" key={i}><span className={f.level==="high"?"finding-icon warning":"finding-icon"}>{f.level==="high"?"!":"i"}</span><div><strong>{f.label} · {f.level.toUpperCase()}</strong><p>{f.detail}</p></div></div>):<div className="report-note"><b>No listed pattern detected</b><p>This does not mean the message is genuine or safe. Verify the sender independently.</p></div>}
    <div className="article-block"><h2>What to do now</h2><ul><li>Do not click links, call numbers or install apps from the message.</li><li>Never share OTP, UPI PIN, password, CVV or screen access.</li><li>Contact the organisation using its official app or a number from its official website/card.</li><li>If money has been lost in India, contact your bank immediately and report cyber financial fraud through 1930 or cybercrime.gov.in.</li></ul></div>
-   <button className="button button-ghost no-print" onClick={printReport}>Print / Save report</button>
+   <ForensicReportActions tool="Scam message pattern triage" title="Message review" verdict={verdict} summary="A local rule-based review of the supplied message text. The result indicates patterns only and does not authenticate the sender or prove fraud." findings={flags.map(f=>({title:f.label,detail:f.detail,severity:f.level.toUpperCase()}))} evidence={[{label:"Analysis method",value:"Local text-pattern rules; no message uploaded"},{label:"Characters reviewed",value:String(message.length)},{label:"Sensitive content",value:"User should redact personal details before sharing this report"}]} method="The supplied text was compared locally in this browser against a fixed set of transparent regular-expression patterns for urgency, credential requests, advance fees, prize claims, links, remote access, impersonation and off-platform contact."} limitations={["No sender identity, phone number, email header or domain reputation lookup is performed.","No live threat-intelligence feed or AI classifier is connected to this checker.","Scammers may use wording that is not covered; legitimate messages may trigger a warning.","A result with no matches does not establish that a message is genuine or safe."]} actions={["Do not click unexpected links or share OTPs, PINs, passwords or CVV.","Verify the organisation using its official app or independently sourced contact details.","If money has been lost in India, contact the bank/payment provider and call 1930 promptly.","Preserve the original message and transaction evidence for an official report."]}/>
+   <button className="button button-ghost no-print" onClick={printReport}>Print page</button>
   </div>}
  </section>;
 }

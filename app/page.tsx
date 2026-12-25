@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "SafeSignal – AI Image & Video Forensics, Scam and Link Checker",
-  description: "Privacy-first image and video inspection, C2PA provenance checks, suspicious URL review and practical digital safety guides. Evidence-first results with clear limitations.",
+  description: "Privacy-minded scam triage, suspicious message checks, UPI screenshot evidence review, media provenance inspection and practical cyber safety guidance.",
   alternates: { canonical: "/" },
 };
 const tools = [
@@ -11,7 +11,7 @@ const tools = [
  {n:"02",tag:"MESSAGE SAFETY",title:"Scam message checker",desc:"Review SMS, WhatsApp and email text for common fraud tactics locally.",href:"/tools/message-checker",icon:"✉",status:"Local rule-based check"},
  {n:"03",tag:"IMAGE AUTHENTICITY",title:"AI image check",desc:"Inspect image properties, SHA-256 and embedded C2PA Content Credentials locally.",href:"/tools/image-checker",icon:"▧",status:"Local file inspection"},
  {n:"04",tag:"VIDEO AUTHENTICITY",title:"Video authenticity",desc:"Inspect video properties and embedded C2PA provenance where supported; deepfake models are not yet connected.",href:"/tools/video-authenticity",icon:"▷",status:"Local file inspection"},
- {n:"05",tag:"PAYMENT SAFETY",title:"UPI screenshot check",desc:"Understand why screenshots are not proof of payment and what to verify.",href:"/tools/upi-screenshot-checker",icon:"₹",status:"Guide available"},
+ {n:"05",tag:"PAYMENT SAFETY",title:"UPI screenshot check",desc:"Create a local evidence record and learn how to verify actual payment credit.",href:"/tools/upi-screenshot-checker",icon:"₹",status:"Local evidence record"},
  {n:"06",tag:"APP SECURITY",title:"APK safety",desc:"Understand safer Android app installation and the limits of static checks.",href:"/tools/apk-safety",icon:"⬡",status:"Guide available"},
  {n:"07",tag:"LEARN",title:"Scam awareness centre",desc:"Recognise pressure tactics, impersonation, fake support and payment fraud.",href:"/learn/scam-awareness",icon:"✳",status:"Read the guide"}
 ];

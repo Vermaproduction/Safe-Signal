@@ -1,0 +1,3 @@
+# Optional live URL reputation lookup. Keep this secret in Vercel Environment Variables.
+# Obtain an Auth-Key from abuse.ch; never expose it in NEXT_PUBLIC_* variables.
+ABUSECH_AUTH_KEY=

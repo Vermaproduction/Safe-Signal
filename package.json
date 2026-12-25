@@ -11,7 +11,8 @@
   "dependencies": {
     "next": "^15.5.9",
     "react": "^19.1.1",
-    "react-dom": "^19.1.1"
+    "react-dom": "^19.1.1",
+    "@contentauth/c2pa-web": "0.17.5"
   },
   "devDependencies": {
     "@types/node": "^22.18.6",

@@ -1,3 +1,8 @@
 import type {Metadata} from "next";
-export const metadata:Metadata={title:"About SafeSignal",description:"SafeSignal is a privacy-minded digital safety project focused on practical scam awareness, clear explanations and responsible security signals.",alternates:{canonical:"/about"}};
+export const metadata: Metadata = {
+  title: "About SafeSignal – Privacy-Minded Digital Safety Tools",
+  description: "Learn about SafeSignal's evidence-led approach to scam awareness, digital safety checks, privacy-minded processing and transparent tool limitations.",
+  keywords: ["about SafeSignal", "privacy-minded security tools", "digital safety project", "responsible scam triage"],
+  alternates: { canonical: "/about" },
+};
 export default function Page(){return <div className="container page-wrap"><div className="eyebrow">ABOUT THE PROJECT</div><h1 className="page-title">Digital safety should feel <span>understandable.</span></h1><p className="page-lede">SafeSignal is a practical digital safety project designed to help people slow down, inspect warning signs and verify information before taking action online.</p><div className="content-narrow article-block"><h2>Our approach</h2><p>We prioritise clear language, privacy-minded defaults and honest explanations of tool limitations. A useful warning should explain why something deserves attention—not pretend to know more than it does.</p><h2>What SafeSignal is not</h2><p>SafeSignal is not a bank, law-enforcement agency, antivirus replacement or guarantee that a website, image, video or application is safe. The current version includes a local URL pattern review and educational guides; additional automated analysis will be introduced only when it can be implemented and explained responsibly.</p></div></div>}

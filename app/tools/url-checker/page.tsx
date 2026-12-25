@@ -1,4 +1,10 @@
 import type { Metadata } from "next";
 import { UrlChecker } from "./url-checker";
-export const metadata:Metadata={title:"Suspicious URL Checker – Check a Link Before Opening",description:"Review a suspicious URL for common phishing warning signs without opening the website. Learn what URL checks can and cannot confirm.",alternates:{canonical:"/tools/url-checker"}};
+export const metadata: Metadata = {
+  title: "Suspicious URL Checker – Review a Phishing Link",
+  description: "Check a suspicious link for common URL structure warning signs before opening it. Local browser checks only; no live reputation verdict or safety guarantee.",
+  keywords: ["suspicious URL checker", "phishing link checker", "check suspicious link", "URL safety check", "fake website warning signs", "phishing awareness"],
+  alternates: { canonical: "/tools/url-checker" },
+  openGraph: { title: "Suspicious URL & Phishing Link Checker | SafeSignal", description: "Review visible URL warning signs locally before opening a suspicious link." },
+};
 export default function Page(){return <div className="container page-wrap"><div className="eyebrow">TOOL 01 / LINK SAFETY</div><h1 className="page-title">Suspicious URL <span>checker.</span></h1><p className="page-lede">Take a closer look at a link before you visit it. This first-stage check examines the URL text only—it does not open the website or query a live threat-intelligence database.</p><UrlChecker/><div className="content-narrow article-block"><h2>What this check looks for</h2><p>It highlights visible warning signs such as misleading characters, unusual URL structure, insecure HTTP and direct IP-address links. These signals can help you decide when to slow down.</p><h2>What this check cannot prove</h2><p>A clean-looking URL can still lead to a harmful page, and a suspicious-looking URL is not automatically malicious. This tool is a local educational heuristic, not a malware scanner, reputation service or guarantee of safety.</p><h2>Safer next steps</h2><ul><li>Do not sign in or enter payment details from an unexpected message.</li><li>Visit the organisation through its official app or a web address you type yourself.</li><li>Ask the sender through a separate, trusted channel if the message is unexpected.</li></ul></div></div>}

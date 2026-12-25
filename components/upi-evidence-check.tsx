@@ -1,4 +1,5 @@
 "use client";
+import { AddToInvestigationButton } from "@/components/add-to-investigation";
 import {useState} from "react";
 import {ForensicReportActions} from "@/components/forensic-report-actions";
 async function digest(file:File){const data=await crypto.subtle.digest("SHA-256",await file.arrayBuffer());return Array.from(new Uint8Array(data)).map(v=>v.toString(16).padStart(2,"0")).join("");}
@@ -22,6 +23,7 @@ export function UpiEvidenceCheck(){
   </div>
   <div className="assessment-banner"><strong>Payment verdict: Not verified</strong><p>A screenshot—even one that looks genuine—cannot prove money reached your account. Check the credit inside your own bank or UPI app before releasing goods or services.</p></div>
   {file && reportProps ? <ForensicReportActions {...reportProps} /> : null}
+  {file ? <AddToInvestigationButton label={"UPI screenshot review: " + file.name} kind="UPI screenshot" source="SafeSignal UPI Screenshot Checker" fileName={file.name} mimeType={file.type} size={file.size} sha256={hash || undefined} notes={["Payment status is not verified from the screenshot.", "Amount shown: " + (amount || "Not entered"), "Reference / UTR shown: " + (ref || "Not entered"), "Sender shown: " + (sender || "Not entered"), "Visible status: " + (status || "Not entered")].join("\n")} /> : null}
   <div className="no-print" style={{display:"flex",gap:10,flexWrap:"wrap",marginTop:18}}><button className="button button-ghost" onClick={()=>window.print()} disabled={!file}>Print page</button><button className="button button-ghost" onClick={()=>{setFile(null);setHash("");setPreview("");setAmount("");setRef("");setSender("");setStatus("");setNotes("");}}>Clear this review</button></div>
   <p className="privacy-hint">Do not enter UPI PIN, OTP, bank password or full account/card details. No payment confirmation is performed here.</p>
  </section>;

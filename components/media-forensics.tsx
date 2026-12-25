@@ -1,4 +1,5 @@
 "use client";
+import { AddToInvestigationButton } from "@/components/add-to-investigation";
 
 import { useEffect, useMemo, useState } from "react";
 import { ForensicReportActions } from "@/components/forensic-report-actions";
@@ -57,6 +58,7 @@ export function MediaForensics({mode}:{mode:Mode}){
    {provenance?.details&&<details className="c2pa-details"><summary>View C2PA validation data</summary><pre>{provenance.details}</pre></details>}
    <h4>Scope and limitations</h4><p className="report-note">{scan.note}</p><div className="report-disclaimer"><b>Important:</b> A valid C2PA signature can support claims about provenance and editing history, not prove the truth of a scene. Missing credentials are inconclusive. No trained AI image classifier, video deepfake detector, audio authenticity model or lip-sync analysis is connected.</div>
    {reportProps ? <ForensicReportActions {...reportProps} /> : null}
+   {scan ? <AddToInvestigationButton label={(isVideo ? "Video" : "Image") + " review: " + scan.name} kind={isVideo ? "Video file" : "Image file"} source="SafeSignal Media Forensics" fileName={scan.name} mimeType={scan.type} size={file?.size} sha256={scan.hash} notes={["Authenticity verdict: Not determined.", scan.note, "C2PA: " + (provenance?.summary || "No readable result."), "Resolution: " + scan.width + " × " + scan.height, isVideo ? "Duration: " + scan.duration + " seconds" : ""].filter(Boolean).join("\n")} /> : null}
    <div className="report-brand">SafeSignal <span>•</span> A product by Verma Production</div>
   </div>}
   <p className="privacy-hint"><span>◆</span> The selected media stays in browser memory and is not sent to our server. Avoid using sensitive files on shared devices.</p>

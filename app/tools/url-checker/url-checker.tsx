@@ -1,5 +1,5 @@
-import { AddToInvestigationButton } from "@/components/add-to-investigation";
 "use client";
+import { AddToInvestigationButton } from "@/components/add-to-investigation";
 import {useState} from "react";
 import {ForensicReportActions} from "@/components/forensic-report-actions";
 type Finding={level:"warn"|"info";title:string;detail:string};

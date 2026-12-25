@@ -62,7 +62,7 @@ async function inspectC2pa(file: File): Promise<Provenance> {
     };
   } finally {
     if (reader) await reader.free().catch(() => undefined);
-    if (runtime) await runtime.dispose().catch(() => undefined);
+    if (runtime) runtime.dispose();
   }
 }
 

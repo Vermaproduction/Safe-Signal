@@ -42,13 +42,44 @@ export function InvestigationCenter() {
   useEffect(() => {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw) as CaseRecord[];
-        if (Array.isArray(parsed)) {
-          setCases(parsed);
-          if (parsed[0]) setActiveId(parsed[0].id);
+      const parsed = raw ? JSON.parse(raw) as CaseRecord[] : [];
+      const loaded = Array.isArray(parsed) ? parsed : [];
+      const pendingRaw = localStorage.getItem("safesignal-investigation-pending-v1");
+      if (pendingRaw) {
+        try {
+          const pending = JSON.parse(pendingRaw) as {
+            label?: string; kind?: string; source?: string; indicator?: string; notes?: string;
+            fileName?: string; mimeType?: string; size?: number; sha256?: string; createdAt?: string;
+          };
+          const now = new Date().toISOString();
+          const evidence: Evidence = {
+            id: makeId(), label: pending.label || "Imported checker result",
+            kind: pending.kind || "Existing SafeSignal checker result",
+            source: pending.source || "SafeSignal checker",
+            observedAt: "", timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || "Unknown",
+            indicator: pending.indicator || "", notes: pending.notes || "",
+            fileName: pending.fileName, mimeType: pending.mimeType, size: pending.size,
+            sha256: pending.sha256, addedAt: now
+          };
+          if (loaded[0]) {
+            loaded[0] = { ...loaded[0], evidence: [...loaded[0].evidence, evidence] };
+          } else {
+            const created: CaseRecord = {
+              id: makeId(), title: "Imported: " + evidence.label, category: "General cyber incident",
+              status: "Open", incidentDate: "", timezone: evidence.timezone,
+              description: "Case created automatically from a SafeSignal checker result. Review and add incident context.",
+              createdAt: now, evidence: [evidence]
+            };
+            loaded.unshift(created);
+          }
+          localStorage.removeItem("safesignal-investigation-pending-v1");
+          setNotice("Checker result imported into this browser's Investigation Center case.");
+        } catch {
+          setNotice("A pending checker result could not be imported. The original checker result remains available on its page.");
         }
       }
+      setCases(loaded);
+      if (loaded[0]) setActiveId(loaded[0].id);
     } catch { setNotice("Saved local case data could not be read. Export or clear browser storage only after checking whether you need a backup."); }
     setReady(true);
   }, []);

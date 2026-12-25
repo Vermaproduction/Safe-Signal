@@ -1,4 +1,10 @@
 import type {Metadata} from "next";
 import {MessageChecker} from "@/components/message-checker";
-export const metadata:Metadata={title:"Scam Message Checker – Review Suspicious SMS, WhatsApp & Emails",description:"Check suspicious message text for common scam tactics such as urgency, OTP requests, advance fees, impersonation and suspicious links. Local rule-based triage.",alternates:{canonical:"/tools/message-checker"}};
+export const metadata: Metadata = {
+  title: "Scam Message Checker – SMS, WhatsApp & Email",
+  description: "Review suspicious SMS, WhatsApp messages, emails and DMs for common scam language, urgency, OTP requests, advance fees and impersonation patterns.",
+  keywords: ["scam message checker", "SMS scam checker", "WhatsApp scam message", "email phishing checker", "OTP scam warning", "online fraud messages"],
+  alternates: { canonical: "/tools/message-checker" },
+  openGraph: { title: "Scam Message Checker for SMS & WhatsApp | SafeSignal", description: "Review message text for common scam patterns with local, transparent checks." },
+};
 export default function Page(){return <div className="container page-wrap"><div className="eyebrow">TOOL 02 / MESSAGE SAFETY</div><h1 className="page-title">Suspicious message <span>checker.</span></h1><p className="page-lede">Review suspicious SMS, WhatsApp messages, emails and DMs for common pressure tactics. The text is analysed locally in your browser.</p><MessageChecker/><div className="content-narrow article-block"><h2>Important limitations</h2><p>This checker uses transparent text-pattern rules, not an AI model, sender lookup or live threat-intelligence feed. It cannot confirm who sent a message, whether a link is malicious, or whether a claim is true.</p><h2>Report financial cyber fraud in India</h2><p>If money has been lost, contact your bank or payment provider immediately and call the national cyber financial fraud helpline 1930. You can also submit a complaint at the National Cyber Crime Reporting Portal. Preserve original messages, transaction references and timestamps; do not edit evidence.</p><p><a href="https://cybercrime.gov.in/" target="_blank" rel="noreferrer">Official National Cyber Crime Reporting Portal ↗</a></p></div></div>}

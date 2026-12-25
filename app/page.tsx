@@ -2,14 +2,14 @@ import Link from "next/link";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "SafeSignal – Scam Checker & Online Safety Guides",
-  description: "Check suspicious links and learn how to verify images, videos, UPI payments and Android apps. Practical, privacy-minded digital safety guidance.",
+  title: "SafeSignal – AI Image & Video Forensics, Scam and Link Checker",
+  description: "Privacy-first image and video file inspection, AI authenticity education, suspicious URL checks and practical digital safety guides. Inspect file metadata and SHA-256 locally.",
   alternates: { canonical: "/" },
 };
 const tools = [
  {n:"01",tag:"LINK SAFETY",title:"Suspicious URL checker",desc:"Review a link's structure for common warning signs before you open it.",href:"/tools/url-checker",icon:"↗",status:"Available now"},
- {n:"02",tag:"IMAGE AUTHENTICITY",title:"AI image check",desc:"Learn what visual clues and provenance details can—and cannot—tell you.",href:"/tools/image-checker",icon:"▧",status:"Guide available"},
- {n:"03",tag:"VIDEO AUTHENTICITY",title:"Video authenticity",desc:"A practical checklist for checking context, source and signs of manipulation.",href:"/tools/video-authenticity",icon:"▷",status:"Guide available"},
+ {n:"02",tag:"IMAGE AUTHENTICITY",title:"AI image check",desc:"Inspect image dimensions, metadata markers and file fingerprint privately in your browser.",href:"/tools/image-checker",icon:"▧",status:"Local file inspection"},
+ {n:"03",tag:"VIDEO AUTHENTICITY",title:"Video authenticity",desc:"Inspect video dimensions, duration and file fingerprint locally; deepfake models are not yet connected.",href:"/tools/video-authenticity",icon:"▷",status:"Local file inspection"},
  {n:"04",tag:"PAYMENT SAFETY",title:"UPI screenshot check",desc:"Understand why screenshots are not proof of payment and what to verify.",href:"/tools/upi-screenshot-checker",icon:"₹",status:"Guide available"},
  {n:"05",tag:"APP SECURITY",title:"APK safety",desc:"Understand safer Android app installation and the limits of static checks.",href:"/tools/apk-safety",icon:"⬡",status:"Guide available"},
  {n:"06",tag:"LEARN",title:"Scam awareness centre",desc:"Recognise pressure tactics, impersonation, fake support and payment fraud.",href:"/learn/scam-awareness",icon:"✳",status:"Read the guide"}

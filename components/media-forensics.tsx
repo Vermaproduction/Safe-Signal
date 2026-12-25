@@ -31,6 +31,9 @@ async function inspectC2pa(file: File): Promise<Provenance> {
       file,
       new sdk.Context({ verify: { verifyTrust: true } })
     );
+    if (!reader) {
+      return { status: "unavailable", summary: "The SDK did not return a readable C2PA reader for this file. No authenticity conclusion can be drawn." };
+    }
     const store = await reader.manifestStore();
     const safeStore = JSON.stringify(store, (_key, value) => typeof value === "bigint" ? value.toString() : value, 2);
     return {

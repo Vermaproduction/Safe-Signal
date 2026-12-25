@@ -2,8 +2,9 @@ import Link from "next/link";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "SafeSignal – AI Image & Video Forensics, Scam and Link Checker",
-  description: "Privacy-minded scam triage, suspicious message checks, UPI screenshot evidence review, media provenance inspection and practical cyber safety guidance.",
+  title: "Free Scam Checker, Phishing Link & Message Safety Tools",
+  description: "Review suspicious URLs and scam messages, inspect image and video provenance, record digital evidence and learn safer ways to verify online claims.",
+  keywords: ["free scam checker", "phishing link checker", "suspicious URL review", "scam SMS checker", "WhatsApp scam awareness", "digital evidence tools", "online safety India"],
   alternates: { canonical: "/" },
 };
 const tools = [

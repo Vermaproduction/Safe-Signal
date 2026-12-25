@@ -34,3 +34,43 @@
  .pdf-report-footer b{font-size:12pt;color:#102c3e}.pdf-report-footer span,.pdf-report-footer a{font-size:8pt;color:#168575}.pdf-report-footer small{max-width:45%;font-size:7pt;color:#75838d}
  .forensic-shell,.checker-box{box-shadow:none!important}
 }
+
+/* SafeSignal Investigation Center — lightweight local MVP */
+.investigation-center .assessment-banner{margin:24px 0;padding:18px;border:1px solid var(--line,#dce5e8);border-radius:14px;background:var(--surface,#f7fafb)}
+.investigation-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:18px 0;color:var(--muted,#667)}
+.investigation-layout{display:grid;grid-template-columns:minmax(250px,320px) minmax(0,1fr);gap:24px;align-items:start}
+.investigation-sidebar,.investigation-main{min-width:0}
+.investigation-sidebar{padding:18px;border:1px solid var(--line,#dce5e8);border-radius:16px}
+.investigation-sidebar h2,.investigation-case-head h2,.investigation-section h2{margin:0 0 12px}
+.case-list-item{display:block;width:100%;text-align:left;padding:12px;margin:6px 0;border:1px solid var(--line,#dce5e8);border-radius:10px;background:transparent;color:inherit;cursor:pointer}
+.case-list-item.active{border-color:var(--accent,#167b75);background:var(--surface,#f7fafb)}
+.case-list-item strong,.case-list-item small{display:block;overflow-wrap:anywhere}
+.case-list-item small,.muted,.evidence-card small{color:var(--muted,#667);font-size:12px}
+.case-create{display:grid;gap:12px;margin-top:20px;padding:16px;border:1px solid var(--line,#dce5e8);border-radius:14px}
+.case-create h3{margin:0}
+.case-create label{display:grid;gap:6px;font-size:13px;font-weight:600}
+.case-create input,.case-create select,.case-create textarea,.investigation-case-head select{width:100%;min-width:0;padding:10px;border:1px solid var(--line,#dce5e8);border-radius:8px;background:var(--background,#fff);color:inherit;font:inherit}
+.investigation-main{padding:20px;border:1px solid var(--line,#dce5e8);border-radius:16px}
+.investigation-case-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.investigation-case-head h2{margin:8px 0}
+.investigation-case-head p{color:var(--muted,#667);font-size:13px}
+.investigation-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:20px 0}
+.investigation-stats>div{padding:14px;border-radius:10px;background:var(--surface,#f7fafb)}
+.investigation-stats small,.investigation-stats strong{display:block}
+.investigation-stats small{color:var(--muted,#667);font-size:12px}
+.investigation-stats strong{font-size:20px;margin-top:4px}
+.evidence-form{margin:22px 0}
+.investigation-section{margin:28px 0}
+.evidence-list{display:grid;gap:12px}
+.evidence-card{padding:16px;border:1px solid var(--line,#dce5e8);border-radius:12px;break-inside:avoid}
+.evidence-card-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.evidence-card h3{margin:7px 0}
+.evidence-card dl{display:grid;grid-template-columns:minmax(110px,150px) minmax(0,1fr);gap:7px 12px;font-size:13px}
+.evidence-card dt{color:var(--muted,#667)}
+.evidence-card dd{margin:0;overflow-wrap:anywhere}
+.timeline-item{display:grid;grid-template-columns:minmax(150px,210px) minmax(0,1fr);gap:5px 14px;padding:12px 0;border-bottom:1px solid var(--line,#dce5e8)}
+.timeline-item small{grid-column:2;color:var(--muted,#667)}
+.investigation-main .report-note{margin:12px 0}
+@media(max-width:800px){.investigation-layout{grid-template-columns:1fr}.investigation-stats{grid-template-columns:1fr 1fr}.investigation-main{padding:14px}}
+@media(max-width:520px){.investigation-stats{grid-template-columns:1fr}.evidence-card dl{grid-template-columns:1fr;gap:3px}.evidence-card dd{margin-bottom:8px}.timeline-item{grid-template-columns:1fr}.timeline-item small{grid-column:1}.investigation-case-head{flex-direction:column}}
+@media print{.investigation-toolbar,.investigation-sidebar,.no-print{display:none!important}.investigation-layout{display:block}.investigation-main{border:0;padding:0}.investigation-center .assessment-banner{break-inside:avoid}.evidence-card{break-inside:avoid}.investigation-center .page-lede{max-width:none}}

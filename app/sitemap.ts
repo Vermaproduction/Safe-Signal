@@ -1,0 +1,2 @@
+import type {MetadataRoute} from "next";
+export default function sitemap():MetadataRoute.Sitemap {const base="https://safesignal.vercel.app";const paths=["","/tools/url-checker","/tools/image-checker","/tools/video-authenticity","/tools/upi-screenshot-checker","/tools/apk-safety","/learn/scam-awareness","/privacy","/about"];return paths.map(path=>({url:base+path,lastModified:new Date(),changeFrequency:path===""?"weekly":"monthly",priority:path===""?1:path==="/tools/url-checker"?.9:.7}));}

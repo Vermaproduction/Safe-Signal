@@ -2,27 +2,53 @@
 
 Privacy-minded digital safety tools and scam-awareness resources.
 
-## Current status
-- Responsive multi-page Next.js website.
-- SEO metadata, canonical URLs, Open Graph metadata, sitemap and robots rules.
-- Local URL text-pattern review that does not open or submit the URL.
-- Educational guides for image/video authenticity, UPI payment verification, APK safety and scam awareness.
-- Privacy and limitation disclosures.
+## Honest product status
 
-**Important:** This is an initial web foundation, not a live threat-intelligence service. It does not connect to URL reputation APIs, AI image/video detection providers, bank systems or APK scanning engines. Guide pages do not accept file uploads. Never describe this prototype as a full malware or deepfake detector.
+SafeSignal is an early-stage prototype, not a certified cybersecurity product or a replacement for professional incident response, antivirus, bank verification or forensic examination.
 
-## Run locally
+Implemented:
+- Browser-local URL text heuristics. No submitted destination is opened and no live reputation feed is queried.
+- Browser-local image/video file properties and SHA-256 fingerprints.
+- C2PA Content Credentials inspection where the browser SDK and media format support it.
+- Educational guidance for UPI payment safety and APK installation risks.
+
+Not yet implemented or independently validated:
+- Live phishing/malware URL reputation and redirect analysis.
+- Trained AI image/video/audio classifiers, deepfake and lip-sync analysis.
+- APK static malware scanning.
+- UPI screenshot OCR or bank-side transaction verification.
+- SOC/SIEM integrations, case management, enterprise access controls or independent penetration testing.
+
+A result that finds no indicators does not prove that something is safe. C2PA provenance validation does not prove that a depicted event is true. A UPI screenshot is not proof of payment.
+
+## Security architecture
+
+See [docs/SECURITY-ARCHITECTURE.md](docs/SECURITY-ARCHITECTURE.md) for:
+- Current implemented vs. planned capabilities.
+- Evidence and confidence semantics.
+- URL, media, APK and UPI safety requirements.
+- Privacy/data-handling principles.
+- Professional assurance gates before making security claims.
+
+## Development
+
+Requirements: Node.js 22+ and npm.
+
 ```bash
 npm install
+npm run lint
+npm run build
 npm run dev
 ```
-Open http://localhost:3000.
 
-## Environment and secrets
-The current app requires no API keys. Future provider credentials must be stored in deployment environment variables and never committed to GitHub. Document data flow, consent and retention before connecting external services.
+## CI
 
-## Deploy
-Import this repository into Vercel and deploy with the default Next.js settings. Update the canonical site URL and sitemap when the final production domain is confirmed.
+GitHub Actions runs lint and production build checks on pushes and pull requests to `main`. Passing CI is a basic engineering gate, not a penetration test, model benchmark, certification or guarantee that every detection works.
 
-## SEO
-Search visibility is not guaranteed. Publish useful original content, verify the deployed domain in Google Search Console, submit /sitemap.xml and monitor indexing and Core Web Vitals.
+## Secrets and external services
+
+The current app does not require provider API keys. Future credentials must be stored in deployment environment variables or a secret manager, never committed to source control. Any external analysis provider must be disclosed with explicit user consent, purpose, data fields and retention terms before private files are sent.
+
+## Deployment and SEO
+
+Deploy with the linked Vercel project. Search ranking is not guaranteed. Verify the production domain in Google Search Console, submit `/sitemap.xml`, publish useful original content and monitor indexing and Core Web Vitals.

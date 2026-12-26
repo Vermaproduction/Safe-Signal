@@ -1,10 +1,10 @@
-# SafeSignal
+# Digital Kavach
 
 Privacy-minded digital safety tools and scam-awareness resources.
 
 ## Honest product status
 
-SafeSignal is an early-stage prototype, not a certified cybersecurity product or a replacement for professional incident response, antivirus, bank verification or forensic examination.
+Digital Kavach is an early-stage prototype, not a certified cybersecurity product or a replacement for professional incident response, antivirus, bank verification or forensic examination.
 
 Implemented:
 - Browser-local URL text heuristics. No submitted destination is opened and no live reputation feed is queried.

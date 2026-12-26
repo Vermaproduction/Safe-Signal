@@ -30,7 +30,7 @@ export function MessageChecker(){
    {flags.length?flags.map((f,i)=><div className="finding" key={i}><span className={f.level==="high"?"finding-icon warning":"finding-icon"}>{f.level==="high"?"!":"i"}</span><div><strong>{f.label} · {f.level.toUpperCase()}</strong><p>{f.detail}</p></div></div>):<div className="report-note"><b>No listed pattern detected</b><p>This does not mean the message is genuine or safe. Verify the sender independently.</p></div>}
    <div className="article-block"><h2>What to do now</h2><ul><li>Do not click links, call numbers or install apps from the message.</li><li>Never share OTP, UPI PIN, password, CVV or screen access.</li><li>Contact the organisation using its official app or a number from its official website/card.</li><li>If money has been lost in India, contact your bank immediately and report cyber financial fraud through 1930 or cybercrime.gov.in.</li></ul></div>
    <ForensicReportActions {...reportProps} />
-   <AddToInvestigationButton label={"Message review: " + verdict} kind="Message / email" source="SafeSignal Message Checker" notes={flags.length ? flags.map(f => f.label + " (" + f.level.toUpperCase() + "): " + f.detail).join("\n") : "No listed text-pattern warning detected. This does not establish that the message is genuine or safe."} />
+   <AddToInvestigationButton label={"Message review: " + verdict} kind="Message / email" source="Digital Kavach Message Checker" notes={flags.length ? flags.map(f => f.label + " (" + f.level.toUpperCase() + "): " + f.detail).join("\n") : "No listed text-pattern warning detected. This does not establish that the message is genuine or safe."} />
    <button className="button button-ghost no-print" onClick={printReport}>Print page</button>
   </div>) : null}
  </section>;

@@ -4,17 +4,17 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { PwaRegister } from "./pwa-register";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://safe-signal-verma-production.vercel.app";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://digitalkavach.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: "SafeSignal | Free Scam Checker & Digital Safety Tools", template: "%s | SafeSignal" },
+  title: { default: "Digital Kavach | Free Scam Checker & Digital Safety Tools", template: "%s | Digital Kavach" },
   description: "Review suspicious links and scam messages, inspect image and video provenance, organise digital evidence and learn practical online safety. Clear checks with honest limitations.",
-  applicationName: "SafeSignal",
+  applicationName: "Digital Kavach",
   manifest: "/manifest.webmanifest",
   themeColor: "#071827",
-  appleWebApp: { capable: true, statusBarStyle: "black-translucent", title: "SafeSignal" },
-  icons: { icon: "/safesignal-icon.svg", apple: "/safesignal-icon.svg" },
+  appleWebApp: { capable: true, statusBarStyle: "black-translucent", title: "Digital Kavach" },
+  icons: { icon: "/digital-kavach-icon.svg", apple: "/digital-kavach-icon.svg" },
   keywords: [
     "scam checker",
     "suspicious link checker",
@@ -30,15 +30,15 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     type: "website",
-    siteName: "SafeSignal",
-    title: "SafeSignal | Think Before You Trust",
+    siteName: "Digital Kavach",
+    title: "Digital Kavach | Think Before You Trust",
     description: "Privacy-minded tools to review suspicious links and messages, inspect media provenance and organise digital evidence.",
     url: "/",
     images: [{ url: "/opengraph-image" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "SafeSignal | Think Before You Trust",
+    title: "Digital Kavach | Think Before You Trust",
     description: "Practical digital safety checks, evidence organisation and scam awareness with transparent limitations.",
   },
   robots: {

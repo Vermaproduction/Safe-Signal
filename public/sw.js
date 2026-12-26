@@ -1,6 +1,6 @@
-const CACHE_NAME = "safesignal-shell-v1";
+const CACHE_NAME = "digital-kavach-shell-v1";
 const OFFLINE_URL = "/offline.html";
-const SHELL_URLS = [OFFLINE_URL, "/safesignal-icon.svg", "/manifest.webmanifest"];
+const SHELL_URLS = [OFFLINE_URL, "/digital-kavach-icon.svg", "/manifest.webmanifest"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -31,7 +31,7 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  if (url.pathname.startsWith("/_next/static/") || url.pathname === "/safesignal-icon.svg") {
+  if (url.pathname.startsWith("/_next/static/") || url.pathname === "/digital-kavach-icon.svg") {
     event.respondWith(
       caches.match(request).then((cached) => cached || fetch(request).then((response) => {
         if (response.ok) {

@@ -36,13 +36,13 @@ export function ForensicReportActions(props: ReportProps) {
       <p>Choose a simple summary or a detailed, shareable evidence report. In the print window, select “Save as PDF”.</p>
       <div className="report-action-buttons">
         <button className="button button-ghost" onClick={() => setMode("quick")}>Quick Report PDF</button>
-        <button className="button button-primary" onClick={() => setMode("detailed")}>Request Detailed Forensic PDF ↗</button>
+        <button className="button button-primary" onClick={() => setMode("detailed")}>Request Detailed Evidence Report ↗</button>
       </div>
     </div>
-    {mode && <article className="pdf-report" aria-label="SafeSignal report">
+    {mode && <article className="pdf-report" aria-label="Digital Kavach report">
       <header className="pdf-report-header">
         <div className="pdf-brand-mark">S</div>
-        <div><div className="pdf-kicker">SAFESIGNAL · DIGITAL SAFETY REPORT</div><h1>{mode === "detailed" ? "Detailed Forensic Review" : "Quick Safety Report"}</h1><p>{props.tool} · Report generated {generatedAt}</p></div>
+        <div><div className="pdf-kicker">DIGITAL KAVACH · DIGITAL SAFETY REPORT</div><h1>{mode === "detailed" ? "Detailed Evidence Review" : "Quick Safety Report"}</h1><p>{props.tool} · Report generated {generatedAt}</p></div>
         <div className="pdf-classification">PRELIMINARY<br/>TECHNICAL REVIEW</div>
       </header>
       <section className="pdf-verdict"><span>ASSESSMENT</span><h2>{props.verdict}</h2><p>{props.summary}</p></section>
@@ -56,10 +56,10 @@ export function ForensicReportActions(props: ReportProps) {
         <section><h2>3. Method used</h2><p>{props.method}</p></section>
         <section><h2>4. Scope and limitations</h2><ul>{props.limitations.map((v,i)=><li key={i}>{v}</li>)}</ul></section>
         <section><h2>5. Recommended next steps</h2><ol>{props.actions.map((v,i)=><li key={i}>{v}</li>)}</ol></section>
-        <section><h2>6. Interpretation</h2><p>This document records the checks performed by SafeSignal using the information available in this session. It is a preliminary technical review, not a certified forensic examination, legal opinion, bank confirmation, or proof of identity, intent, fraud, authenticity or compromise. Preserve the original source file/message and obtain independent verification where required.</p></section>
+        <section><h2>6. Interpretation</h2><p>This document records the checks performed by Digital Kavach using the information available in this session. It is a preliminary technical review, not a certified forensic examination, legal opinion, bank confirmation, or proof of identity, intent, fraud, authenticity or compromise. Preserve the original source file/message and obtain independent verification where required.</p></section>
       </>}
       <footer className="pdf-report-footer">
-        <div><b>SafeSignal</b><span> · A product by Verma Production</span><br/><a href="https://safe-signal-verma-production.vercel.app">safe-signal-verma-production.vercel.app</a></div>
+        <div><b>Digital Kavach</b><span> · A product by Verma Production</span><br/><a href="https://digitalkavach.vercel.app">digitalkavach.vercel.app</a></div>
         <small>Generated locally from the result shown in this browser. Keep original evidence unchanged. Share only with people who need access.</small>
       </footer>
     </article>}

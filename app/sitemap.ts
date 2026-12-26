@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://safe-signal-verma-production.vercel.app";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://digitalkavach.vercel.app";
 
 const routes = [
   { path: "", priority: 1, changeFrequency: "weekly" as const },

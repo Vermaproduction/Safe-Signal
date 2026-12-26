@@ -12,7 +12,7 @@ type CaseRecord = {
   incidentDate: string; timezone: string; description: string; createdAt: string;
   evidence: Evidence[];
 };
-const STORAGE_KEY = "safesignal-investigation-cases-v1";
+const STORAGE_KEY = "digital-kavach-investigation-cases-v1";
 const makeId = () => "SS-" + new Date().toISOString().replace(/[-:TZ.]/g, "").slice(0, 14) + "-" + Math.random().toString(36).slice(2, 7).toUpperCase();
 const fmt = (value: string) => value ? new Date(value).toLocaleString() : "Not provided";
 const bytes = (n?: number) => n == null ? "Not available" : n < 1024 ? n + " B" : n < 1048576 ? (n / 1024).toFixed(1) + " KB" : (n / 1048576).toFixed(2) + " MB";
@@ -44,7 +44,7 @@ export function InvestigationCenter() {
       const raw = localStorage.getItem(STORAGE_KEY);
       const parsed = raw ? JSON.parse(raw) as CaseRecord[] : [];
       const loaded = Array.isArray(parsed) ? parsed : [];
-      const pendingRaw = localStorage.getItem("safesignal-investigation-pending-v1");
+      const pendingRaw = localStorage.getItem("digital-kavach-investigation-pending-v1");
       if (pendingRaw) {
         try {
           const pending = JSON.parse(pendingRaw) as {
@@ -54,8 +54,8 @@ export function InvestigationCenter() {
           const now = new Date().toISOString();
           const evidence: Evidence = {
             id: makeId(), label: pending.label || "Imported checker result",
-            kind: pending.kind || "Existing SafeSignal checker result",
-            source: pending.source || "SafeSignal checker",
+            kind: pending.kind || "Existing Digital Kavach checker result",
+            source: pending.source || "Digital Kavach checker",
             observedAt: "", timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || "Unknown",
             indicator: pending.indicator || "", notes: pending.notes || "",
             fileName: pending.fileName, mimeType: pending.mimeType, size: pending.size,
@@ -67,12 +67,12 @@ export function InvestigationCenter() {
             const created: CaseRecord = {
               id: makeId(), title: "Imported: " + evidence.label, category: "General cyber incident",
               status: "Open", incidentDate: "", timezone: evidence.timezone,
-              description: "Case created automatically from a SafeSignal checker result. Review and add incident context.",
+              description: "Case created automatically from a Digital Kavach checker result. Review and add incident context.",
               createdAt: now, evidence: [evidence]
             };
             loaded.unshift(created);
           }
-          localStorage.removeItem("safesignal-investigation-pending-v1");
+          localStorage.removeItem("digital-kavach-investigation-pending-v1");
           setNotice("Checker result imported into this browser's Investigation Center case.");
         } catch {
           setNotice("A pending checker result could not be imported. The original checker result remains available on its page.");
@@ -155,12 +155,12 @@ export function InvestigationCenter() {
   function exportBackup() {
     const blob = new Blob([JSON.stringify(cases, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob); const a = document.createElement("a");
-    a.href = url; a.download = "safesignal-local-cases-backup.json"; a.click(); URL.revokeObjectURL(url);
+    a.href = url; a.download = "digital-kavach-local-cases-backup.json"; a.click(); URL.revokeObjectURL(url);
   }
   function printReport() { window.print(); }
 
   return <main className="container page-wrap investigation-center">
-    <div className="eyebrow">SAFESIGNAL / CASE WORKSPACE</div>
+    <div className="eyebrow">DIGITAL KAVACH / CASE WORKSPACE</div>
     <h1 className="page-title">Investigation <span>Center</span></h1>
     <p className="page-lede">Organise digital evidence, record checker findings, review timelines and prepare a preliminary case summary — locally in this browser.</p>
     <div className="assessment-banner"><strong>Local-only MVP · No account or cloud backup</strong><p>Case records are saved in this browser's storage. Evidence files are hashed in memory but are not uploaded or retained. Browser data can be lost; export backups regularly. This is not a certified forensic system.</p></div>
@@ -191,9 +191,9 @@ export function InvestigationCenter() {
 
           <div className="case-create evidence-form no-print">
             <h3>Add evidence record</h3>
-            <p className="muted">Attach a metadata record from an existing SafeSignal check, or select an original file to calculate its SHA-256 locally. The file itself is not stored.</p>
+            <p className="muted">Attach a metadata record from an existing Digital Kavach check, or select an original file to calculate its SHA-256 locally. The file itself is not stored.</p>
             <label>Evidence label<input value={label} onChange={e => setLabel(e.target.value)} maxLength={120} placeholder="e.g. WhatsApp message received" /></label>
-            <label>Evidence type<select value={kind} onChange={e => setKind(e.target.value)}><option>Other evidence</option><option>Video file</option><option>Image file</option><option>URL / website</option><option>Message / email</option><option>UPI screenshot</option><option>APK information</option><option>Existing SafeSignal checker result</option><option>Document / PDF</option></select></label>
+            <label>Evidence type<select value={kind} onChange={e => setKind(e.target.value)}><option>Other evidence</option><option>Video file</option><option>Image file</option><option>URL / website</option><option>Message / email</option><option>UPI screenshot</option><option>APK information</option><option>Existing Digital Kavach checker result</option><option>Document / PDF</option></select></label>
             <label>Source / where obtained<input value={source} onChange={e => setSource(e.target.value)} maxLength={200} placeholder="User supplied, email, URL checker, etc." /></label>
             <label>Observed / received date (optional)<input type="datetime-local" value={observedAt} onChange={e => setObservedAt(e.target.value)} /></label>
             <label>Exact indicator for matching (optional)<input value={indicator} onChange={e => setIndicator(e.target.value)} maxLength={500} placeholder="Same hostname, reference or exact string" /></label>

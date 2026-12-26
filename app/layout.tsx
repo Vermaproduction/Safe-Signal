@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -6,13 +6,14 @@ import { PwaRegister } from "./pwa-register";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://digitalkavach.vercel.app";
 
+export const viewport: Viewport = { themeColor: "#071827" };
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: "Digital Kavach | Free Scam Checker & Digital Safety Tools", template: "%s | Digital Kavach" },
   description: "Review suspicious links and scam messages, inspect image and video provenance, organise digital evidence and learn practical online safety. Clear checks with honest limitations.",
   applicationName: "Digital Kavach",
   manifest: "/manifest.webmanifest",
-  themeColor: "#071827",
   appleWebApp: { capable: true, statusBarStyle: "black-translucent", title: "Digital Kavach" },
   icons: { icon: "/digital-kavach-icon.svg", apple: "/digital-kavach-icon.svg" },
   keywords: [

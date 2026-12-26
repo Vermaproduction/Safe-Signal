@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Free Scam Checker, Phishing Link & Message Safety Tools",
+  title: "Digital Kavach – Free Scam Checker, Phishing Link & Message Safety Tools",
   description: "Review suspicious URLs and scam messages, inspect image and video provenance, record digital evidence and learn safer ways to verify online claims.",
   keywords: ["free scam checker", "phishing link checker", "suspicious URL review", "scam SMS checker", "WhatsApp scam awareness", "digital evidence tools", "online safety India"],
   alternates: { canonical: "/" },

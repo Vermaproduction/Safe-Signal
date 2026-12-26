@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "/tools/investigation-center" },
   openGraph: {
-    title: "SafeSignal Investigation Center | Digital Evidence Workspace",
+    title: "Digital Kavach Investigation Center | Digital Evidence Workspace",
     description: "Organise digital evidence and checker findings into a local case timeline and preliminary report.",
     url: "/tools/investigation-center",
     type: "website",
@@ -28,7 +28,7 @@ export default function Page() {
       <InvestigationCenter />
       <section className="container content-narrow article-block">
         <h2>Organise digital evidence in one case</h2>
-        <p>The SafeSignal Investigation Center is a browser-local workspace for recording incident details, source information, observed timestamps, file fingerprints and findings from the SafeSignal checkers. It helps keep notes and evidence references together during an initial review.</p>
+        <p>The Digital Kavach Investigation Center is a browser-local workspace for recording incident details, source information, observed timestamps, file fingerprints and findings from the Digital Kavach checkers. It helps keep notes and evidence references together during an initial review.</p>
         <h2>What the case workspace can do</h2>
         <ul>
           <li>Create a case and record its category, status and incident context.</li>

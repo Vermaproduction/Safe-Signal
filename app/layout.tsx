@@ -16,6 +16,9 @@ export const metadata: Metadata = {
   manifest: "/manifest.webmanifest",
   appleWebApp: { capable: true, statusBarStyle: "black-translucent", title: "Digital Kavach" },
   icons: { icon: "/digital-kavach-icon.svg", apple: "/digital-kavach-icon.svg" },
+  verification: {
+    google: "UV69geM_ZCw0DVA7zSJ_SdHNU-EIZdTtMQ0jfEDY6Uc",
+  },
   keywords: [
     "scam checker",
     "suspicious link checker",
